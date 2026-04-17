@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <rect width="80" height="80" rx="18" fill="#185abd"/>
+  <path d="M22 55l9-1 23-23-8-8-23 23-1 9z" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M48 25l8 8" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <text x="40" y="69" text-anchor="middle" font-family="Avenir Next, Arial, sans-serif" font-size="12" font-weight="700" fill="#dbeafe">R</text>
+</svg>

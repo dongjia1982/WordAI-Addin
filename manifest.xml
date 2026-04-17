@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+  <Id>5d18a83f-09db-4c88-8d5f-12dfdd4db3ae</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Word AI</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="Word AI"/>
+  <Description DefaultValue="用本机 Ollama 给 Word 提供改写、翻译、总结和商务风格处理。"/>
+  <IconUrl DefaultValue="https://localhost:3000/assets/icon-wordai-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-wordai-80.png"/>
+  <SupportUrl DefaultValue="https://localhost:3000/"/>
+  <AppDomains>
+    <AppDomain>https://localhost:3000</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/src/taskpane/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="WordAI.Group.Basic">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="WordAI.Icon16"/>
+                  <bt:Image size="32" resid="WordAI.Icon32"/>
+                  <bt:Image size="80" resid="WordAI.Icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="OpenPaneButton">
+                  <Label resid="OpenPane.Label"/>
+                  <Supertip>
+                    <Title resid="OpenPane.Label"/>
+                    <Description resid="OpenPane.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="OpenPane.Icon16"/>
+                    <bt:Image size="32" resid="OpenPane.Icon32"/>
+                    <bt:Image size="80" resid="OpenPane.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="RewriteButton">
+                  <Label resid="Rewrite.Label"/>
+                  <Supertip>
+                    <Title resid="Rewrite.Label"/>
+                    <Description resid="Rewrite.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Rewrite.Icon16"/>
+                    <bt:Image size="32" resid="Rewrite.Icon32"/>
+                    <bt:Image size="80" resid="Rewrite.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>rewrite</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="TranslateEnButton">
+                  <Label resid="TranslateEn.Label"/>
+                  <Supertip>
+                    <Title resid="TranslateEn.Label"/>
+                    <Description resid="TranslateEn.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="TranslateEn.Icon16"/>
+                    <bt:Image size="32" resid="TranslateEn.Icon32"/>
+                    <bt:Image size="80" resid="TranslateEn.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>translate_en</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="TranslateZhButton">
+                  <Label resid="TranslateZh.Label"/>
+                  <Supertip>
+                    <Title resid="TranslateZh.Label"/>
+                    <Description resid="TranslateZh.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="TranslateZh.Icon16"/>
+                    <bt:Image size="32" resid="TranslateZh.Icon32"/>
+                    <bt:Image size="80" resid="TranslateZh.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>translate_zh</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="SummarizeButton">
+                  <Label resid="Summarize.Label"/>
+                  <Supertip>
+                    <Title resid="Summarize.Label"/>
+                    <Description resid="Summarize.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Summarize.Icon16"/>
+                    <bt:Image size="32" resid="Summarize.Icon32"/>
+                    <bt:Image size="80" resid="Summarize.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>summarize</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+              <Group id="WordAI.Group.More">
+                <Label resid="More.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="WordAI.Icon16"/>
+                  <bt:Image size="32" resid="WordAI.Icon32"/>
+                  <bt:Image size="80" resid="WordAI.Icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="ExpandButton">
+                  <Label resid="Expand.Label"/>
+                  <Supertip>
+                    <Title resid="Expand.Label"/>
+                    <Description resid="Expand.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Expand.Icon16"/>
+                    <bt:Image size="32" resid="Expand.Icon32"/>
+                    <bt:Image size="80" resid="Expand.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>expand</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="FixButton">
+                  <Label resid="Fix.Label"/>
+                  <Supertip>
+                    <Title resid="Fix.Label"/>
+                    <Description resid="Fix.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Fix.Icon16"/>
+                    <bt:Image size="32" resid="Fix.Icon32"/>
+                    <bt:Image size="80" resid="Fix.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>fix</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="FormalButton">
+                  <Label resid="Formal.Label"/>
+                  <Supertip>
+                    <Title resid="Formal.Label"/>
+                    <Description resid="Formal.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Formal.Icon16"/>
+                    <bt:Image size="32" resid="Formal.Icon32"/>
+                    <bt:Image size="80" resid="Formal.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>formal</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="WordAI.Icon16" DefaultValue="https://localhost:3000/assets/icon-wordai-16.png"/>
+        <bt:Image id="WordAI.Icon32" DefaultValue="https://localhost:3000/assets/icon-wordai-32.png"/>
+        <bt:Image id="WordAI.Icon80" DefaultValue="https://localhost:3000/assets/icon-wordai-80.png"/>
+        <bt:Image id="OpenPane.Icon16" DefaultValue="https://localhost:3000/assets/icon-pane-16.png"/>
+        <bt:Image id="OpenPane.Icon32" DefaultValue="https://localhost:3000/assets/icon-pane-32.png"/>
+        <bt:Image id="OpenPane.Icon80" DefaultValue="https://localhost:3000/assets/icon-pane-80.png"/>
+        <bt:Image id="Rewrite.Icon16" DefaultValue="https://localhost:3000/assets/icon-rewrite-16.png"/>
+        <bt:Image id="Rewrite.Icon32" DefaultValue="https://localhost:3000/assets/icon-rewrite-32.png"/>
+        <bt:Image id="Rewrite.Icon80" DefaultValue="https://localhost:3000/assets/icon-rewrite-80.png"/>
+        <bt:Image id="TranslateEn.Icon16" DefaultValue="https://localhost:3000/assets/icon-translate-en-16.png"/>
+        <bt:Image id="TranslateEn.Icon32" DefaultValue="https://localhost:3000/assets/icon-translate-en-32.png"/>
+        <bt:Image id="TranslateEn.Icon80" DefaultValue="https://localhost:3000/assets/icon-translate-en-80.png"/>
+        <bt:Image id="TranslateZh.Icon16" DefaultValue="https://localhost:3000/assets/icon-translate-zh-16.png"/>
+        <bt:Image id="TranslateZh.Icon32" DefaultValue="https://localhost:3000/assets/icon-translate-zh-32.png"/>
+        <bt:Image id="TranslateZh.Icon80" DefaultValue="https://localhost:3000/assets/icon-translate-zh-80.png"/>
+        <bt:Image id="Summarize.Icon16" DefaultValue="https://localhost:3000/assets/icon-summarize-16.png"/>
+        <bt:Image id="Summarize.Icon32" DefaultValue="https://localhost:3000/assets/icon-summarize-32.png"/>
+        <bt:Image id="Summarize.Icon80" DefaultValue="https://localhost:3000/assets/icon-summarize-80.png"/>
+        <bt:Image id="Expand.Icon16" DefaultValue="https://localhost:3000/assets/icon-expand-16.png"/>
+        <bt:Image id="Expand.Icon32" DefaultValue="https://localhost:3000/assets/icon-expand-32.png"/>
+        <bt:Image id="Expand.Icon80" DefaultValue="https://localhost:3000/assets/icon-expand-80.png"/>
+        <bt:Image id="Fix.Icon16" DefaultValue="https://localhost:3000/assets/icon-fix-16.png"/>
+        <bt:Image id="Fix.Icon32" DefaultValue="https://localhost:3000/assets/icon-fix-32.png"/>
+        <bt:Image id="Fix.Icon80" DefaultValue="https://localhost:3000/assets/icon-fix-80.png"/>
+        <bt:Image id="Formal.Icon16" DefaultValue="https://localhost:3000/assets/icon-formal-16.png"/>
+        <bt:Image id="Formal.Icon32" DefaultValue="https://localhost:3000/assets/icon-formal-32.png"/>
+        <bt:Image id="Formal.Icon80" DefaultValue="https://localhost:3000/assets/icon-formal-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://localhost:3000/src/commands/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/src/taskpane/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="Word AI"/>
+        <bt:String id="OpenPane.Label" DefaultValue="面板"/>
+        <bt:String id="Rewrite.Label" DefaultValue="改写"/>
+        <bt:String id="TranslateEn.Label" DefaultValue="英译"/>
+        <bt:String id="TranslateZh.Label" DefaultValue="中译"/>
+        <bt:String id="Summarize.Label" DefaultValue="总结"/>
+        <bt:String id="Expand.Label" DefaultValue="扩写"/>
+        <bt:String id="Fix.Label" DefaultValue="修正"/>
+        <bt:String id="Formal.Label" DefaultValue="商务"/>
+        <bt:String id="More.Label" DefaultValue="更多"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="OpenPane.Desc" DefaultValue="打开 Word AI 任务窗格。"/>
+        <bt:String id="Rewrite.Desc" DefaultValue="把选中文本改写得更自然。"/>
+        <bt:String id="TranslateEn.Desc" DefaultValue="把选中文本翻译成英文。"/>
+        <bt:String id="TranslateZh.Desc" DefaultValue="把英文选中文本翻译成中文。"/>
+        <bt:String id="Summarize.Desc" DefaultValue="把选中文本压缩成简短总结。"/>
+        <bt:String id="Expand.Desc" DefaultValue="把选中文本扩写得更充分。"/>
+        <bt:String id="Fix.Desc" DefaultValue="修正选中文本的语法和用词。"/>
+        <bt:String id="Formal.Desc" DefaultValue="改成更正式商务的表达。"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

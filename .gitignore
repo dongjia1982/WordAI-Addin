@@ -1,0 +1,7 @@
+node_modules/
+
+word-ai-addon.log
+word-ai-addon.pid
+word-ai-launchd.log
+
+.DS_Store

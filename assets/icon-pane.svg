@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <rect width="80" height="80" rx="18" fill="#0f6cbd"/>
+  <rect x="18" y="18" width="44" height="34" rx="6" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <path d="M28 42l9-10 6 7 10-12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="68" text-anchor="middle" font-family="Avenir Next, Arial, sans-serif" font-size="12" font-weight="700" fill="#dbeafe">OPEN</text>
+</svg>

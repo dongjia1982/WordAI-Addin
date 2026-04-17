@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <rect width="80" height="80" rx="18" fill="#7c3aed"/>
+  <path d="M26 26h12v4H33l7 7-3 3-7-7v5h-4z" fill="#ffffff"/>
+  <path d="M54 54H42v-4h5l-7-7 3-3 7 7v-5h4z" fill="#ffffff"/>
+  <text x="40" y="69" text-anchor="middle" font-family="Avenir Next, Arial, sans-serif" font-size="12" font-weight="700" fill="#ede9fe">EXP</text>
+</svg>

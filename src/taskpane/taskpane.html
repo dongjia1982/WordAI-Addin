@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Word AI</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script src="/src/shared/wordai.js"></script>
+    <script src="/src/taskpane/taskpane.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f8fb;
+        --panel: #ffffff;
+        --panel-2: #eef4ff;
+        --text: #132238;
+        --muted: #5c6b80;
+        --primary: #185abd;
+        --primary-2: #0f6cbd;
+        --accent: #0f766e;
+        --border: #d9e3f0;
+        --shadow: 0 16px 50px rgba(19, 34, 56, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at top right, rgba(24, 90, 189, 0.12), transparent 28%),
+          radial-gradient(circle at 20% 20%, rgba(15, 118, 110, 0.12), transparent 24%),
+          var(--bg);
+        color: var(--text);
+      }
+
+      .app {
+        min-height: 100vh;
+        padding: 18px;
+      }
+
+      .hero {
+        border-radius: 24px;
+        padding: 18px;
+        background: linear-gradient(135deg, #0f6cbd, #185abd 58%, #0f766e);
+        color: white;
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 12px 0 8px;
+        font-size: 26px;
+        line-height: 1.1;
+      }
+
+      .subtitle {
+        margin: 0;
+        opacity: 0.92;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .card {
+        margin-top: 16px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 16px;
+        box-shadow: 0 8px 22px rgba(19, 34, 56, 0.06);
+      }
+
+      .section-title {
+        margin: 0 0 8px;
+        font-size: 13px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .selection {
+        white-space: pre-wrap;
+        background: #f9fbff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 12px;
+        min-height: 92px;
+        color: var(--text);
+        line-height: 1.6;
+        word-break: break-word;
+      }
+
+      .stack {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field-label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .select {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        padding: 12px;
+        font: inherit;
+        color: var(--text);
+        background: #fff;
+        position: relative;
+        z-index: 1;
+        pointer-events: auto;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font: inherit;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 10px 18px rgba(24, 90, 189, 0.18);
+      }
+
+      .btn-secondary {
+        background: #eef4ff;
+        color: var(--primary);
+        border-color: #cdddf7;
+      }
+
+      .btn-accent {
+        background: #e8f7f5;
+        color: var(--accent);
+        border-color: #cbeee9;
+      }
+
+      .custom-row {
+        display: flex;
+        gap: 10px;
+        align-items: stretch;
+      }
+
+      .input {
+        width: 100%;
+        min-height: 92px;
+        resize: vertical;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        padding: 12px;
+        font: inherit;
+        color: var(--text);
+        background: #fff;
+        position: relative;
+        z-index: 1;
+        pointer-events: auto;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+
+      .select:focus,
+      .input:focus {
+        outline: 2px solid rgba(24, 90, 189, 0.22);
+        outline-offset: 1px;
+      }
+
+      .status {
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        background: var(--panel-2);
+        border: 1px solid #d7e5ff;
+        color: var(--muted);
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      @media (max-width: 420px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="hero">
+        <div class="eyebrow">Word AI</div>
+        <h1>本机 Word AI 加载项</h1>
+        <p class="subtitle">你可以在面板里切换“选中改写”或“空白页直写”，再配合 Ollama 或 Codex 直接处理文档。</p>
+      </div>
+
+      <div class="card">
+        <div class="section-title">当前选区</div>
+        <div id="selection" class="selection">正在读取选区…</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">文档模式</div>
+        <div class="stack">
+          <label class="field-label" for="documentModeSelect">选择是处理选中的文字，还是在空白页直接写</label>
+          <select id="documentModeSelect" class="select">
+            <option value="selection">选中改写</option>
+            <option value="compose">空白页直写</option>
+          </select>
+          <div id="documentModeHint" class="small"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">模型后端</div>
+        <div class="stack">
+          <label class="field-label" for="providerSelect">选择当前任务窗格和 Ribbon 按钮使用的后端</label>
+          <select id="providerSelect" class="select">
+            <option value="ollama">Ollama</option>
+            <option value="codex">Codex</option>
+          </select>
+          <div id="providerHint" class="small"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">快捷操作</div>
+        <div class="grid" id="quick-actions"></div>
+        <div id="quickActionsHint" class="small" style="margin-top: 10px;">这些按钮也会出现在 Word 的原生 Add-ins 标签页里。</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">自定义指令</div>
+        <textarea id="customInstruction" class="input" placeholder="例如：把这段话改成更像给客户发的邮件。" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div style="margin-top: 10px;" class="custom-row">
+          <button id="customRun" class="btn btn-primary" style="flex: 1;">发送并写入文档</button>
+          <button id="refreshSelection" class="btn btn-secondary" style="width: 130px;">刷新选区</button>
+        </div>
+      </div>
+
+      <div id="status" class="status">准备就绪。</div>
+    </div>
+  </body>
+</html>
