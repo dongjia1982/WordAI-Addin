@@ -112,6 +112,13 @@
     return DOCUMENT_MODES[normalizeDocumentMode(mode)].label;
   }
 
+  function getEffectiveDocumentMode(action, text) {
+    if (action === "custom" && !String(text || "").trim()) {
+      return "compose";
+    }
+    return getDocumentMode();
+  }
+
   async function getSelectionText() {
     return Word.run(async (context) => {
       const selection = context.document.getSelection();
@@ -130,6 +137,7 @@
   }
 
   async function fetchTransform(action, text, customInstruction) {
+    const effectiveDocumentMode = getEffectiveDocumentMode(action, text);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     const response = await fetch(`${getServerBaseUrl()}/api/transform`, {
@@ -141,7 +149,7 @@
         customInstruction,
         model: window.WordAIModel || undefined,
         provider: getProvider(),
-        documentMode: getDocumentMode(),
+        documentMode: effectiveDocumentMode,
       }),
       signal: controller.signal,
     }).finally(() => {
@@ -196,6 +204,7 @@
     documentModeLabel,
     fetchTransform,
     generateAction,
+    getEffectiveDocumentMode,
     getDocumentMode,
     getSelectionText,
     getProvider,

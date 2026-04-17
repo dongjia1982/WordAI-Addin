@@ -13,7 +13,7 @@ This is a Word Office Add-in that uses the native Word ribbon and task pane, wit
 
 ```bash
 cd /Users/dongjia/Documents/WordAI-Addin
-node server.js
+WORDAI_PROVIDER=ollama node server.js
 ```
 
 The server listens on `https://localhost:3000`.
@@ -51,9 +51,51 @@ Optional Ollama settings:
 
 ## Sideload in Word
 
-1. Open Word.
-2. Sideload `manifest.xml` from `/Users/dongjia/Documents/WordAI-Addin/manifest.xml`.
-3. The `Word AI` group appears on the `Add-ins` tab.
+1. Start the local server:
+
+```bash
+cd /Users/dongjia/Documents/WordAI-Addin
+WORDAI_PROVIDER=ollama node server.js
+```
+
+2. Open `https://localhost:3000` in a browser once and trust the localhost certificate if prompted.
+3. Open Microsoft Word.
+4. Open `Home > Add-ins > More Add-ins > My Add-ins > Upload My Add-in`.
+5. Select [`manifest.xml`](/Users/dongjia/Documents/WordAI-Addin/manifest.xml).
+6. The `Word AI` group appears on the Word ribbon and the task pane can be opened from there.
+
+## Install Notes
+
+- The add-in uses `https://localhost:3000`, so the local server must be running before Word loads the task pane.
+- If Word or Chrome says the connection is not private, trust the developer CA certificate from `~/.office-addin-dev-certs/ca.crt`.
+- The task pane supports both `Ollama` and `Codex` providers from the same UI.
+- For custom prompts, if there is no selection, the add-in automatically uses the empty-page writing flow.
+
+## Auto Start On macOS
+
+The repo includes a LaunchAgent setup so the local server can start automatically after login:
+
+- Script: [`launch-wordai.sh`](/Users/dongjia/Documents/WordAI-Addin/launch-wordai.sh)
+- LaunchAgent: `~/Library/LaunchAgents/com.dongjia.wordai.plist`
+
+If already installed, reload it with:
+
+```bash
+launchctl kickstart -k gui/$(id -u)/com.dongjia.wordai
+```
+
+## Troubleshooting
+
+- `localhost:3000` does not open:
+  Use `https://localhost:3000`, not `http://localhost:3000`.
+- Word shows an old page:
+  Fully quit Word and reopen it. Word caches task pane content aggressively.
+- Empty page writing does not respond:
+  Use the custom prompt box. Quick action buttons still require selected text.
+- `Codex` feels slow:
+  This is expected. `Ollama` is better for fast local rewriting; `Codex` is better for heavier prompts.
+- The add-in loads but the browser warns about certificates:
+  Import and trust `~/.office-addin-dev-certs/ca.crt` in your login keychain.
 
 ## Notes
 

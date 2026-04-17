@@ -88,15 +88,19 @@ async function refreshSelection(options = {}) {
 async function runAction(action, customInstruction) {
   const label = WordAI.actionLabel(action);
   const providerLabel = currentProviderLabel();
-  const modeLabel = currentDocumentModeLabel();
   try {
-    setStatus(`正在通过 ${providerLabel} 执行：${label}。当前模式：${modeLabel}…`);
+    const selectedText = await WordAI.getSelectionText();
+    const effectiveModeLabel = WordAI.documentModeLabel(
+      WordAI.getEffectiveDocumentMode(action, selectedText)
+    );
+
+    setStatus(`正在通过 ${providerLabel} 执行：${label}。当前模式：${effectiveModeLabel}…`);
     const result = await WordAI.generateAction(action, customInstruction);
     setStatus(`已收到 ${providerLabel} 回复：${summarizeResult(result)}`);
 
     try {
       await WordAI.replaceSelectionText(result);
-      setStatus(`已完成：${label}。当前模式 ${modeLabel}，当前后端 ${providerLabel}，结果长度 ${result.length} 个字符。\n回复预览：${summarizeResult(result)}`);
+      setStatus(`已完成：${label}。当前模式 ${effectiveModeLabel}，当前后端 ${providerLabel}，结果长度 ${result.length} 个字符。\n回复预览：${summarizeResult(result)}`);
     } catch (insertError) {
       setStatus(`模型已经回复，但写入 Word 失败：${insertError.message || String(insertError)}\n回复预览：${summarizeResult(result)}`);
     }
